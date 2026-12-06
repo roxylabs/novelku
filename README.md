@@ -70,3 +70,36 @@ Import repository ke Vercel, tambahkan dua environment variable Supabase yang sa
 
 ## Build fix
 The Supabase server cookie adapter explicitly types `cookiesToSet` so TypeScript strict mode can compile it.
+
+## Update fitur upload TXT dan katalog bab
+
+Source update ini menambahkan:
+- Upload satu atau beberapa file `.txt` dari halaman `/admin`.
+- Satu file TXT tanpa heading dianggap satu bab. File TXT yang berisi beberapa bab dapat dipisah dengan heading satu baris seperti `Bab 1: Awal Perjalanan` atau `Chapter 2 - Pertemuan`.
+- Pilihan beberapa genre, status novel, cover, nomor volume, dan nomor bab awal.
+- Halaman detail novel menampilkan genre dan daftar bab yang dikelompokkan berdasarkan volume.
+- Kartu novel menampilkan genre.
+- Halaman reader memecah paragraf berdasarkan baris kosong.
+
+### Database update untuk project Supabase yang sudah berjalan
+1. Buka Supabase Dashboard → SQL Editor.
+2. Jalankan seluruh isi `supabase/novelku-update.sql`.
+3. Pastikan akun admin sudah memiliki `profiles.role = 'admin'`. Jika belum, sesuaikan email pada contoh UPDATE di bagian akhir file SQL, lalu jalankan perintah itu secara terpisah.
+4. Deploy source terbaru ke Vercel.
+
+Untuk instalasi database baru, jalankan `supabase/schema.sql` seperti biasa. Jangan gunakan service role key di browser.
+
+### Format TXT yang didukung
+Format satu bab per file:
+- `Bab 1.txt` berisi isi bab saja → menjadi Bab 1 sesuai nomor bab awal di form.
+- Pilih banyak file sekaligus → masing-masing file menjadi satu bab berurutan.
+
+Format beberapa bab dalam satu file:
+```text
+Bab 1: Awal Perjalanan
+Isi bab pertama...
+
+Bab 2: Pertemuan
+Isi bab kedua...
+```
+Baris heading harus diawali `Bab <angka>` atau `Chapter <angka>`. Teks sebelum heading pertama pada file multi-bab tidak digunakan.

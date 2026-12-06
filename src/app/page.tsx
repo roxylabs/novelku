@@ -6,7 +6,15 @@ import AdSlot from "@/components/AdSlot";
 
 export default async function Home() {
   let novels:any[] = [];
-  try { const supabase = await createClient(); const {data} = await supabase.from("novels").select("*").eq("is_published",true).order("updated_at",{ascending:false}).limit(8); novels=data||[]; } catch {}
+  try {
+    const supabase = await createClient();
+    const { data } = await supabase.from("novels").select("*").eq("is_published",true).order("updated_at",{ascending:false}).limit(8);
+    novels = data || [];
+    await Promise.all(novels.map(async novel => {
+      const { data: links } = await supabase.from("novel_genres").select("genres(name)").eq("novel_id", novel.id);
+      novel.genres = (links || []).map((link:any) => link.genres?.name).filter(Boolean);
+    }));
+  } catch {}
   return <main>
     <section className="hero section-shell">
       <div className="hero-copy"><div className="eyebrow"><span className="eyebrow-dot"/> RUANG CERITA DIGITAL</div>

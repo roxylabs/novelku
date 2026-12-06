@@ -150,7 +150,14 @@ returns boolean language sql stable security definer set search_path = public as
   select exists(select 1 from public.profiles where id = auth.uid() and role = 'admin');
 $$;
 
--- Grant EXP once per chapter. The completion RPC checks authentication and published chapter.
+-- Reward ledger dibuat sebagai tabel tetap, bukan DDL di dalam function.
+create table if not exists public.chapter_exp_ledger (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  chapter_id uuid not null references public.chapters(id) on delete cascade,
+  awarded_at timestamptz not null default now(),
+  primary key(user_id,chapter_id)
+);
+
 create or replace function public.complete_chapter(p_chapter_id uuid)
 returns jsonb language plpgsql security definer set search_path = public as $$
 declare
@@ -158,45 +165,23 @@ declare
   v_novel uuid;
   v_level integer;
   v_exp integer;
-  v_new_exp integer;
-  v_new_level integer;
+  v_awarded boolean := false;
 begin
   if v_user is null then raise exception 'Login diperlukan'; end if;
-  select novel_id into v_novel from public.chapters
-    where id = p_chapter_id and is_published = true;
+  select novel_id into v_novel from public.chapters where id=p_chapter_id and is_published=true;
   if v_novel is null then raise exception 'Chapter tidak ditemukan'; end if;
-
   insert into public.reading_progress(user_id,chapter_id,novel_id,progress_percent,completed_at)
   values(v_user,p_chapter_id,v_novel,100,now())
-  on conflict(user_id,chapter_id) do update
-    set progress_percent = 100, completed_at = coalesce(public.reading_progress.completed_at,now()), updated_at=now();
-
-  -- Award EXP only the first time this chapter is completed.
-  if not exists (
-    select 1 from public.reading_progress
-    where user_id=v_user and chapter_id=p_chapter_id
-      and completed_at < now() - interval '1 second'
-  ) then
-    -- The insert/update above makes repeated calls indistinguishable; use a transaction ledger instead.
-    null;
-  end if;
-
-  -- Ledger guarantees one reward per user/chapter.
-  create table if not exists public.chapter_exp_ledger (
-    user_id uuid not null references auth.users(id) on delete cascade,
-    chapter_id uuid not null references public.chapters(id) on delete cascade,
-    awarded_at timestamptz not null default now(),
-    primary key(user_id,chapter_id)
-  );
-  insert into public.chapter_exp_ledger(user_id,chapter_id)
-  values(v_user,p_chapter_id) on conflict do nothing;
-
-  if found then
-    update public.profiles set exp=exp+20, completed_chapters=completed_chapters+1
+  on conflict(user_id,chapter_id) do update set progress_percent=100,
+    completed_at=coalesce(public.reading_progress.completed_at,now()),updated_at=now();
+  insert into public.chapter_exp_ledger(user_id,chapter_id) values(v_user,p_chapter_id)
+  on conflict(user_id,chapter_id) do nothing;
+  v_awarded := found;
+  if v_awarded then
+    update public.profiles set exp=exp+20,completed_chapters=completed_chapters+1
       where id=v_user returning level,exp into v_level,v_exp;
-    while v_exp >= v_level*100 loop
-      v_exp := v_exp - v_level*100;
-      v_level := v_level + 1;
+    while v_level is not null and v_exp >= v_level*100 loop
+      v_exp := v_exp - v_level*100; v_level := v_level+1;
     end loop;
     update public.profiles set level=v_level,exp=v_exp where id=v_user;
     return jsonb_build_object('awarded',true,'exp_gained',20,'level',v_level,'exp',v_exp);
@@ -272,3 +257,11 @@ on conflict(slug) do nothing;
 
 insert into public.premium_plans(name,duration_days,price) values
 ('Premium 7 Hari',7,0),('Premium 30 Hari',30,0),('Premium 90 Hari',90,0),('Premium 365 Hari',365,0);
+
+-- Grants dasar agar role Supabase dapat menggunakan tabel dengan RLS.
+grant usage on schema public to anon, authenticated;
+grant select on public.genres, public.novels, public.novel_genres, public.volumes, public.arcs, public.chapters to anon, authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+grant execute on function public.complete_chapter(uuid) to authenticated;
+grant execute on function public.is_admin() to authenticated;
