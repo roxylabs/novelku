@@ -66,3 +66,7 @@ Import repository ke Vercel, tambahkan dua environment variable Supabase yang sa
 - Reader: Playfair Display
 - Palet: warm paper, charcoal, muted gold
 - Cover target: 9:16 (validasi ukuran file perlu ditambahkan di form produksi)
+
+
+## Build fix
+The Supabase server cookie adapter explicitly types `cookiesToSet` so TypeScript strict mode can compile it.
