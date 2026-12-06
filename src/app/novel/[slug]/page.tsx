@@ -1,0 +1,11 @@
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import { createClient } from "@/lib/supabase/server";
+import { BookOpen, Bookmark, Clock3 } from "lucide-react";
+export default async function NovelDetail({params}:{params:Promise<{slug:string}>}) {
+ const {slug}=await params; let novel:any=null, chapters:any[]=[];
+ try {const s=await createClient();const n=await s.from("novels").select("*").eq("slug",slug).eq("is_published",true).single();novel=n.data;if(novel){const c=await s.from("chapters").select("id,title,chapter_number,created_at").eq("novel_id",novel.id).eq("is_published",true).order("chapter_number");chapters=c.data||[];}}catch{}
+ if(!novel) notFound();
+ return <main className="page-shell"><div className="detail-layout"><div className="detail-cover">{novel.cover_url?<img src={novel.cover_url} alt={novel.title}/>:<div className="cover-placeholder"><BookOpen size={42}/><span>NOVELKU</span></div>}</div><div className="detail-copy"><div className="eyebrow">NOVEL PILIHAN</div><h1>{novel.title}</h1><p className="detail-author">Oleh {novel.author_name||"Penulis NovelKu"}</p><div className="detail-meta"><span>{novel.status==="completed"?"Tamat":novel.status==="hiatus"?"Hiatus":"Ongoing"}</span><span><BookOpen size={15}/>{chapters.length} Chapter</span><span><Clock3 size={15}/>Diperbarui berkala</span></div><p className="synopsis">{novel.synopsis||"Belum ada sinopsis untuk novel ini."}</p><div className="hero-actions">{chapters[0]&&<Link className="button button-dark" href={`/read/${chapters[0].id}`}>Mulai membaca <BookOpen size={17}/></Link>}<button className="button button-outline"><Bookmark size={17}/> Simpan</button></div></div></div>
+ <section className="chapter-section"><div className="section-heading"><div><div className="eyebrow">DAFTAR ISI</div><h2>Perjalanan cerita</h2></div></div>{chapters.map(c=><Link className="chapter-row" key={c.id} href={`/read/${c.id}`}><span>Chapter {c.chapter_number}</span><b>{c.title}</b><span>Mulai membaca →</span></Link>)}</section></main>;
+}
