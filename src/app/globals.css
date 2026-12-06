@@ -32,3 +32,43 @@
 @keyframes skeletonPulse{0%{background-position:100% 0}100%{background-position:-120% 0}}@keyframes routeLoad{0%{transform:scaleX(.08);opacity:.6}55%{transform:scaleX(.72);opacity:1}100%{transform:scaleX(.94);opacity:.5}}
 @media(max-width:760px){.site-header{height:68px}.nav-wrap{padding:0 18px;gap:12px}.desktop-nav{display:flex;gap:0;margin:0;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:center}.desktop-nav::-webkit-scrollbar{display:none}.desktop-nav a{font-size:10px;padding:9px 7px;white-space:nowrap}.nav-actions{gap:8px}.nav-actions .user-pill{font-size:11px;white-space:nowrap}.brand{font-size:18px;gap:5px}.brand-mark{width:29px;height:29px}.nav-actions>.login-link,.nav-actions>.button{display:none}.mobile-toggle,.mobile-menu{display:none!important}.page-shell{padding-top:45px}.skeleton-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.skeleton-card{height:230px}.novel-edit-panel{padding:15px}.detail-genres a{padding:6px 8px;font-size:9px}}
 @media(max-width:390px){.nav-wrap{padding:0 12px}.desktop-nav a{font-size:9px;padding:8px 5px}.brand{font-size:16px}.brand-mark{width:26px;height:26px}.user-pill span{display:none}}
+
+/* Bottom navigation and novel management tools */
+.bottom-nav{display:none}
+.admin-novel-manager{margin-top:18px}
+.manager-toggle{font-size:11px;padding:10px 13px}
+.manager-panel{margin-top:12px;padding:18px;background:#fff;border:1px solid var(--line);max-width:650px}
+.manager-heading{display:flex;align-items:center;justify-content:space-between}
+.manager-heading h3{font-family:var(--serif);font-size:22px;font-weight:500;margin:8px 0 16px}
+.icon-button{width:34px;height:34px;border:1px solid var(--line);background:#fff;display:grid;place-items:center}
+.manager-section{border-top:1px solid var(--line);padding:16px 0}
+.manager-section h4{display:flex;align-items:center;gap:8px;font-size:12px;margin:0 0 12px}
+.manager-section h4 svg{color:var(--gold)}
+.manager-section label{display:flex;flex-direction:column;gap:7px;margin:12px 0;font-size:11px;font-weight:600}
+.manager-section input,.manager-section select{width:100%;min-width:0;padding:11px;border:1px solid #e3dfd6;background:#fcfbf9;border-radius:3px}
+.manager-section small,.manager-danger small{display:block;color:#888;font-size:10px;font-weight:400;line-height:1.6;margin-top:5px}
+.manager-inline{display:flex;gap:8px}
+.manager-inline input{flex:1;min-width:0}
+.manager-inline .button{white-space:nowrap;padding:10px 12px;font-size:11px}
+.manager-danger{border-top:1px solid var(--line);padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.manager-danger b{font-size:11px}
+.button-danger{background:#a33d32;color:#fff;padding:10px 12px;font-size:11px;white-space:nowrap}
+.button-danger:hover{background:#852d25}
+.bottom-nav-item{color:#77736a}
+.button-favorite.saved{background:#f0e8d8;color:#856638;border:1px solid #e0d2b8}
+@media(max-width:760px){
+  body{padding-bottom:78px}
+  .site-header{position:sticky;top:0}
+  .site-header .desktop-nav{display:none}
+  .site-header .nav-wrap{justify-content:space-between}
+  .site-header .nav-actions .user-pill{font-size:12px}
+  .bottom-nav{position:fixed;display:grid;grid-template-columns:repeat(4,1fr);left:0;right:0;bottom:0;z-index:80;padding:8px 12px max(9px,env(safe-area-inset-bottom));background:rgba(250,249,246,.97);border-top:1px solid var(--line);backdrop-filter:blur(16px)}
+  .bottom-nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:48px;border-radius:12px}
+  .bottom-nav-item small{font-size:9px;font-weight:600}
+  .bottom-nav-icon{width:36px;height:28px;display:grid;place-items:center;border-radius:20px}
+  .bottom-nav-item.active{color:#292a25}
+  .bottom-nav-item.active .bottom-nav-icon{background:#eee8dc;color:#9a7544}
+  .manager-panel{padding:14px}
+  .manager-danger{align-items:flex-start;flex-direction:column}
+  .manager-inline{flex-direction:column}
+}

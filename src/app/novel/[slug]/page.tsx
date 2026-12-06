@@ -1,8 +1,10 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import { BookOpen, Bookmark, Clock3 } from "lucide-react";
+import { BookOpen, Clock3 } from "lucide-react";
 import NovelAdminEditor from "@/components/NovelAdminEditor";
+import AdminNovelManager from "@/components/AdminNovelManager";
+import FavoriteButton from "@/components/FavoriteButton";
 
 export default async function NovelDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -38,7 +40,8 @@ export default async function NovelDetail({ params }: { params: Promise<{ slug: 
         {genreNames.length > 0 && <div className="detail-genres">{genreNames.map(name => <Link key={name} href={`/explore?genre=${encodeURIComponent(name)}`}>{name}</Link>)}</div>}
         <p className="synopsis">{novel.synopsis || "Belum ada sinopsis untuk novel ini."}</p>
         <NovelAdminEditor novel={novel}/>
-        <div className="hero-actions">{chapters[0] && <Link className="button button-dark" href={`/read/${chapters[0].id}`}>Mulai membaca <BookOpen size={17} /></Link>}<button className="button button-outline"><Bookmark size={17} /> Simpan</button></div>
+        <div className="hero-actions">{chapters[0] && <Link className="button button-dark" href={`/read/${chapters[0].id}`}>Mulai membaca <BookOpen size={17} /></Link>}<FavoriteButton novelId={novel.id}/></div>
+        <AdminNovelManager novel={{id: novel.id, title: novel.title, slug: novel.slug, cover_url: novel.cover_url}}/>
       </div>
     </div>
     <section className="chapter-section"><div className="section-heading"><div><div className="eyebrow">DAFTAR ISI</div><h2>Perjalanan cerita</h2><p>Pilih bab untuk langsung mulai membaca.</p></div></div>
