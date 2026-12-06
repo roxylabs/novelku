@@ -1,0 +1,1 @@
+export default function NovelLoading(){return <main className="page-skeleton" aria-label="Memuat novel"><div className="skeleton-line"/><div className="skeleton-line large"/><div className="skeleton-line"/><div className="skeleton-grid"><div className="skeleton-card"/><div className="skeleton-card"/></div></main>}

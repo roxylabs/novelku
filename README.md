@@ -103,3 +103,13 @@ Bab 2: Pertemuan
 Isi bab kedua...
 ```
 Baris heading harus diawali `Bab <angka>` atau `Chapter <angka>`. Teks sebelum heading pertama pada file multi-bab tidak digunakan.
+
+## Update UI & Performance (6 Desember 2026)
+- Navigasi mobile kini berupa navbar horizontal yang selalu terlihat, bukan tombol hamburger.
+- Filter genre di halaman Jelajahi sudah interaktif dan genre pada detail novel mengarah ke hasil filter genre tersebut.
+- Admin dapat membuka detail novel lalu memilih **Edit novel** untuk mengubah sinopsis dan cover.
+- Halaman Jelajahi dan detail novel memiliki skeleton loading saat navigasi.
+- Katalog mengambil relasi genre secara batch (mengurangi query berulang per novel), cover katalog menggunakan lazy loading, dan kartu novel memakai prefetch Next.js.
+- Navigasi kembali mengikuti cache/scroll restoration bawaan App Router/browser. Browser dapat menampilkan halaman yang pernah dibuka dari router cache saat kembali, selama cache belum kedaluwarsa.
+
+Catatan: fitur edit memerlukan policy UPDATE pada `public.novels` untuk admin serta policy upload pada bucket `novel-covers`. Jalankan `supabase/novelku-update.sql` bila policy dari update sebelumnya belum diterapkan.

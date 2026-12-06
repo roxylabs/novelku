@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { BookOpen, Bookmark, Clock3 } from "lucide-react";
+import NovelAdminEditor from "@/components/NovelAdminEditor";
 
 export default async function NovelDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -34,8 +35,9 @@ export default async function NovelDetail({ params }: { params: Promise<{ slug: 
         <div className="eyebrow">NOVEL PILIHAN</div><h1>{novel.title}</h1>
         <p className="detail-author">Oleh {novel.author_name || "Penulis NovelKu"}</p>
         <div className="detail-meta"><span>{novel.status === "completed" ? "Tamat" : novel.status === "hiatus" ? "Hiatus" : "Ongoing"}</span><span><BookOpen size={15} />{chapters.length} Bab</span><span><Clock3 size={15} />Diperbarui berkala</span></div>
-        {genreNames.length > 0 && <div className="detail-genres">{genreNames.map(name => <span key={name}>{name}</span>)}</div>}
+        {genreNames.length > 0 && <div className="detail-genres">{genreNames.map(name => <Link key={name} href={`/explore?genre=${encodeURIComponent(name)}`}>{name}</Link>)}</div>}
         <p className="synopsis">{novel.synopsis || "Belum ada sinopsis untuk novel ini."}</p>
+        <NovelAdminEditor novel={novel}/>
         <div className="hero-actions">{chapters[0] && <Link className="button button-dark" href={`/read/${chapters[0].id}`}>Mulai membaca <BookOpen size={17} /></Link>}<button className="button button-outline"><Bookmark size={17} /> Simpan</button></div>
       </div>
     </div>

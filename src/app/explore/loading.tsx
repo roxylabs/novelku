@@ -1,0 +1,1 @@
+export default function ExploreLoading(){return <main className="page-skeleton" aria-label="Memuat katalog"><div className="skeleton-line"/><div className="skeleton-line large"/><div className="skeleton-line"/><div className="skeleton-grid">{Array.from({length:8},(_,i)=><div className="skeleton-card" key={i}/>)}</div></main>}
