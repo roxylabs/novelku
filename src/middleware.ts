@@ -6,7 +6,7 @@ export async function middleware(request: NextRequest) {
   if(!url||!key) return response;
   const supabase=createServerClient(url,key,{cookies:{
     getAll(){return request.cookies.getAll()},
-    setAll(cookies){cookies.forEach(({name,value})=>request.cookies.set(name,value));response=NextResponse.next({request});cookies.forEach(({name,value,options})=>response.cookies.set(name,value,options))}
+    setAll(cookies: { name: string; value: string; options?: any }[]){cookies.forEach(({name,value})=>request.cookies.set(name,value));response=NextResponse.next({request});cookies.forEach(({name,value,options})=>response.cookies.set(name,value,options))}
   }});
   await supabase.auth.getUser();
   return response;
