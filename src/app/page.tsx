@@ -20,7 +20,7 @@ export default async function Home() {
       <div className="hero-copy"><div className="eyebrow"><span className="eyebrow-dot"/> RUANG CERITA DIGITAL</div>
         <h1>Setiap cerita punya <em>tempatnya.</em></h1>
         <p>Temukan dunia baru dalam setiap halaman. Jelajahi novel pilihan, ikuti perjalanan karakter, dan bangun kebiasaan membaca versimu.</p>
-        <div className="hero-actions"><Link className="button button-dark" href="/explore">Jelajahi novel <ArrowUpRight size={17}/></Link><Link className="text-link" href="/register">Buat akun gratis</Link></div>
+        <div className="hero-actions"><Link className="button button-dark" href="/explore">Jelajahi novel <ArrowUpRight size={17}/></Link><Link className="text-link" href="/about">Tentang NovelKu</Link></div>
         <div className="hero-note"><span className="note-icon"><BookOpen size={16}/></span><span>Tempat nyaman untuk cerita yang tak ingin cepat selesai.</span></div>
       </div>
       <div className="hero-art"><div className="art-glow"/><div className="book-art book-back"><span>VOL. 02</span><b>THE<br/>OTHER<br/>SIDE</b><small>A NOVELKU STORY</small></div><div className="book-art book-front"><span>KOLEKSI PILIHAN</span><b>Between<br/>Two Worlds</b><i>sebuah perjalanan cerita</i><small>NOVELKU · 2026</small></div><div className="floating-label"><Sparkles size={15}/> Cerita dimulai di sini</div></div>
