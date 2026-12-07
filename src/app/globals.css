@@ -116,3 +116,5 @@
 .reader-text p:has(.reader-inline-image){text-align:center}
 .reader-text p:has(.reader-inline-image) .reader-inline-image{margin:18px auto}
 @media(max-width:760px){.detail-layout{align-items:start}.synopsis-section{margin-top:25px;padding-top:20px}.synopsis-section .synopsis{font-size:13px;line-height:1.85}.about-values{grid-template-columns:1fr;gap:12px}.about-hero{margin-bottom:35px}.about-hero h1{font-size:42px}.about-note{padding:22px 18px}.chapter-editor-admin{padding:16px 13px}.chapter-source-editor{min-height:260px}.reader-inline-image{max-height:460px;margin:22px auto}}
+
+.reader-ad-wrap{max-width:850px;margin:0 auto;padding:0 24px}.reader-ad-wrap .ad-slot{margin:18px auto 55px;min-height:90px}
