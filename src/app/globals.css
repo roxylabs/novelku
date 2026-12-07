@@ -76,3 +76,43 @@
 /* Bottom navigation and novel management */
 .bottom-nav{display:none}.admin-novel-manager{margin-top:18px}.manager-toggle{font-size:11px;padding:10px 13px}.manager-panel{margin-top:12px;padding:18px;background:#fff;border:1px solid var(--line);max-width:650px}.manager-heading{display:flex;align-items:center;justify-content:space-between}.manager-heading h3{font-family:var(--serif);font-size:22px;font-weight:500;margin:8px 0 16px}.icon-button{width:34px;height:34px;border:1px solid var(--line);background:#fff;display:grid;place-items:center}.manager-section{border-top:1px solid var(--line);padding:16px 0}.manager-section h4{display:flex;align-items:center;gap:8px;font-size:12px;margin:0 0 12px}.manager-section h4 svg{color:var(--gold)}.manager-section label{display:flex;flex-direction:column;gap:7px;margin:12px 0;font-size:11px;font-weight:600}.manager-section input,.manager-section select{width:100%;min-width:0;padding:11px;border:1px solid #e3dfd6;background:#fcfbf9;border-radius:3px}.manager-section small,.manager-danger small{display:block;color:#888;font-size:10px;font-weight:400;line-height:1.6;margin-top:5px}.manager-inline{display:flex;gap:8px}.manager-inline input{flex:1;min-width:0}.manager-inline .button{white-space:nowrap;padding:10px 12px;font-size:11px}.manager-danger{border-top:1px solid var(--line);padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}.manager-danger b{font-size:11px}.button-danger{background:#a33d32;color:#fff;padding:10px 12px;font-size:11px;white-space:nowrap}.button-danger:hover{background:#852d25}.button-favorite.saved{background:#f0e8d8;color:#856638;border:1px solid #e0d2b8}
 @media(max-width:760px){body{padding-bottom:78px}.site-header{position:sticky;top:0}.site-header .desktop-nav{display:none}.site-header .nav-wrap{justify-content:space-between}.site-header .nav-actions .user-pill{font-size:12px}.bottom-nav{position:fixed;display:grid;grid-template-columns:repeat(4,1fr);left:0;right:0;bottom:0;z-index:80;padding:8px 12px max(9px,env(safe-area-inset-bottom));background:rgba(250,249,246,.97);border-top:1px solid var(--line);backdrop-filter:blur(16px)}.bottom-nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:48px;border-radius:12px}.bottom-nav-item small{font-size:9px;font-weight:600}.bottom-nav-icon{width:36px;height:28px;display:grid;place-items:center;border-radius:20px}.bottom-nav-item.active{color:#292a25}.bottom-nav-item.active .bottom-nav-icon{background:#eee8dc;color:#9a7544}.manager-panel{padding:14px}.manager-danger{align-items:flex-start;flex-direction:column}.manager-inline{flex-direction:column}}
+
+
+/* About page, synopsis alignment, inline chapter images and chapter editor */
+.detail-layout{align-items:start}
+.detail-copy{min-width:0;align-self:start;text-align:left}
+.detail-copy .synopsis{text-align:left;margin-left:0;margin-right:0}
+.synopsis-section{margin:34px 0 0;text-align:left;max-width:100%;padding:26px 0;border-top:1px solid var(--line)}
+.synopsis-section .synopsis{max-width:900px;font-size:15px;line-height:1.95;margin:12px 0 22px;text-align:left}
+.about-page{max-width:1000px}
+.about-hero{max-width:760px;margin:0 auto 55px;text-align:center}
+.about-hero .eyebrow{justify-content:center}
+.about-hero h1{font:500 clamp(42px,6vw,68px)/1.12 var(--serif);letter-spacing:-2px;margin:22px 0}
+.about-hero h1 em{color:#a17c4b}
+.about-hero>p{font-size:15px;line-height:2;color:var(--muted)}
+.about-values{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.about-values article{background:#fff;border:1px solid var(--line);padding:27px 24px}
+.about-values svg{color:var(--gold);width:23px;height:23px}
+.about-values h2,.about-note h2{font:500 22px var(--serif);margin:18px 0 9px}
+.about-values p,.about-note p{color:var(--muted);font-size:12px;line-height:1.9}
+.about-note{display:flex;gap:20px;align-items:flex-start;background:#efebe2;margin-top:28px;padding:30px}
+.about-note>svg{color:var(--gold);width:27px;height:27px;flex-shrink:0;margin-top:16px}
+.about-note h2{margin-top:0}
+.footer-about-link{display:inline-flex;align-items:center;gap:5px;margin-top:12px;color:#8d7047;font-size:11px}
+.chapter-editor-admin{margin-top:25px;padding:22px;background:#fff;border:1px solid var(--line);max-width:900px}
+.chapter-editor-top h3{font:500 24px var(--serif);margin:8px 0}
+.chapter-editor-top p{color:var(--muted);font-size:12px}
+.chapter-editor-admin label{display:flex;flex-direction:column;gap:8px;margin:15px 0;font-size:11px;font-weight:600}
+.chapter-editor-admin input,.chapter-editor-admin select,.chapter-source-editor{width:100%;padding:12px;border:1px solid #e3dfd6;background:#fcfbf9;border-radius:3px;color:var(--ink)}
+.chapter-source-editor{font-family:var(--sans);font-size:13px;line-height:1.8;resize:vertical;min-height:300px}
+.chapter-image-insert{display:grid;gap:9px;padding:16px;background:#f7f5ef;border:1px solid var(--line);margin:15px 0}
+.chapter-image-insert b,.chapter-live-preview>b{display:flex;align-items:center;gap:8px;font-size:12px}
+.chapter-image-insert small{font-size:10px;color:var(--muted);line-height:1.6}
+.chapter-live-preview{margin:18px 0;padding:18px;border:1px solid var(--line);background:#fff}
+.chapter-live-preview article{font:15px/1.9 var(--serif);color:#46443e;margin-top:14px}
+.chapter-live-preview article p{white-space:pre-wrap;margin:0 0 1em}
+.chapter-live-preview img{display:block;max-width:100%;max-height:520px;object-fit:contain;margin:18px auto}
+.reader-inline-image{display:block;max-width:100%;max-height:680px;object-fit:contain;margin:28px auto;border-radius:3px}
+.reader-text p:has(.reader-inline-image){text-align:center}
+.reader-text p:has(.reader-inline-image) .reader-inline-image{margin:18px auto}
+@media(max-width:760px){.detail-layout{align-items:start}.synopsis-section{margin-top:25px;padding-top:20px}.synopsis-section .synopsis{font-size:13px;line-height:1.85}.about-values{grid-template-columns:1fr;gap:12px}.about-hero{margin-bottom:35px}.about-hero h1{font-size:42px}.about-note{padding:22px 18px}.chapter-editor-admin{padding:16px 13px}.chapter-source-editor{min-height:260px}.reader-inline-image{max-height:460px;margin:22px auto}}
