@@ -31,6 +31,6 @@ export default async function Home() {
     </section>
     <section className="section-shell"><AdSlot label="Tempat iklan untuk pembaca Free"/></section>
     <section className="membership-banner section-shell"><div><div className="eyebrow gold-eyebrow">NOVELKU PREMIUM</div><h2>Masuk ke cerita.<br/><em>Bebas gangguan.</em></h2><p>Nikmati pengalaman membaca tanpa iklan dan dukung perjalanan NovelKu.</p><Link href="/membership" className="button button-light">Kenali Premium <ArrowUpRight size={17}/></Link></div><div className="premium-seal"><span>NK</span><b>PREMIUM</b><small>READ WITHOUT LIMITS</small></div></section>
-    <footer className="footer section-shell"><div><span className="footer-brand">NovelKu.</span><p>Every Story Has a Place.</p></div><span>© 2026 NovelKu. Dibuat untuk para pencinta cerita.</span></footer>
+    <footer className="footer section-shell"><div><span className="footer-brand">NovelKu.</span><p>Every Story Has a Place.</p><Link className="footer-about-link" href="/about">Tentang Kami <ArrowUpRight size={13}/></Link></div><span>© 2026 NovelKu. Dibuat untuk para pencinta cerita.</span></footer>
   </main>;
 }
